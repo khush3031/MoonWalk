@@ -8,10 +8,7 @@ const {
 } = require('../config/constant');
 const strategyManager = require('../strategies/StrategyManager');
 
-/**
- * Initialize the orders table, the order_events audit log table, and performance indexes.
- * Called once on server startup.
- */
+// Sets up schemas, tables, and indices on startup
 async function initializeOrder() {
     const createOrderTableQuery = `
     CREATE TABLE IF NOT EXISTS orders (
@@ -46,6 +43,7 @@ async function initializeOrder() {
     );
     `;
 
+    // Indexes to optimize countdowns and strategy calculations as orders DB scales
     const createIndexesQuery = `
     CREATE INDEX IF NOT EXISTS idx_orders_status_prep ON orders(status, ordPrepTime);
     CREATE INDEX IF NOT EXISTS idx_orders_menu_id ON orders(menuId);
@@ -57,7 +55,7 @@ async function initializeOrder() {
         await pool.query(createOrderEventsTableQuery);
         await pool.query(createIndexesQuery);
 
-        // Run migrations to guarantee newer columns exist if the table was created earlier without them
+        // Run migrations for safety if columns were added later
         await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS algorithm VARCHAR(50) NOT NULL DEFAULT 'batch_average'");
         await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS estimated_prep_seconds INTEGER");
         await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS completed_at TIMESTAMP");
@@ -70,22 +68,12 @@ async function initializeOrder() {
     }
 }
 
-/**
- * Create a new order using the selected preparation time strategy.
- *
- * Supported Strategies:
- *   1. batch_average: Calculates based on historical average and chef capacity batching.
- *   2. fifo: Calculates based on baseline time plus backlog queue delay.
- *   3. weighted_category: Applies a category weight multiplier scaled with kitchen capacity.
- *
- * @param {Object} orderData - { user_id, items, address, total_price, menuId }
- * @returns {Object} - { order, pendingOrderCount, estimatedReadyTime, estimatedPrepSeconds, algorithm }
- */
+// Inserts a new order after running estimation strategy calculations
 async function createOrder(orderData) {
     try {
         const activeStrategy = strategyManager.getStrategy(PREP_STRATEGY);
 
-        // Step 1: Count pending orders across the entire kitchen
+        // Gather current pending load
         const pendingQuery = `
             SELECT COUNT(*) AS pending_order_count
             FROM orders
@@ -94,14 +82,13 @@ async function createOrder(orderData) {
         const pendingResult = await pool.query(pendingQuery, [ORDER_STATUS.PENDING]);
         const pendingOrderCount = Number(pendingResult.rows[0].pending_order_count);
 
-        // Step 2: Assemble kitchen config dynamically from env variables
         const kitchenConfig = {
             totalChefs: TOTAL_CHEFS,
             maxOrdersPerChef: MAX_PENDING_ORDERS_PER_CHEF,
             defaultPrepSeconds: DEFAULT_PREP_TIME_SECONDS
         };
 
-        // Step 3: Run the calculation using the active strategy
+        // Delegate execution estimation to chosen strategy instance
         const { estimatedPrepSeconds, metadata } = await activeStrategy.calculatePrepTime({
             orderData,
             pendingOrderCount,
@@ -109,13 +96,11 @@ async function createOrder(orderData) {
             kitchenConfig
         });
 
-        // Step 4: Compute absolute ready timestamp
-        console.log(`⏱️  Strategy "${activeStrategy.name}" estimated prep time: ${estimatedPrepSeconds} seconds (Pending Orders: ${pendingOrderCount})`);
+        console.log(`⏱️  Strategy "${activeStrategy.name}" estimated prep time: ${estimatedPrepSeconds}s (Backlog: ${pendingOrderCount})`);
         const estimatedReadyTime = new Date(Date.now() + estimatedPrepSeconds * 1000);
-        console.log(`📅 Estimated ready time: ${estimatedReadyTime.toISOString()}`);
         const algorithm = activeStrategy.name;
 
-        // Step 5: Insert order with algorithm tracking fields
+        // Save order details
         const insertQuery = `
             INSERT INTO orders (
                 user_id,
@@ -145,7 +130,7 @@ async function createOrder(orderData) {
         const result = await pool.query(insertQuery, values);
         const order = result.rows[0];
 
-        // Step 6: Log the 'created' event in order_events for audit log
+        // Audit log the creation
         await logOrderEvent(order.id, 'created', {
             algorithm,
             estimatedSeconds: estimatedPrepSeconds,
@@ -166,11 +151,6 @@ async function createOrder(orderData) {
     }
 }
 
-/**
- * Fetch a single order by its ID.
- * @param {number} orderId
- * @returns {Object|null}
- */
 async function getOrderById(orderId) {
     try {
         const query = `SELECT * FROM orders WHERE id = $1`;
@@ -182,11 +162,7 @@ async function getOrderById(orderId) {
     }
 }
 
-/**
- * Fetch all active (pending & not yet ready) orders for a user.
- * @param {number} userId
- * @returns {Array}
- */
+// Retrieves pending orders that haven't expired yet
 async function getActiveOrder(userId) {
     try {
         const query = `
@@ -204,18 +180,7 @@ async function getActiveOrder(userId) {
     }
 }
 
-/**
- * Mark all expired pending orders as 'completed'.
- * An order is expired when its ordPrepTime <= NOW() and status is still 'pending'.
- *
- * For each completed order, this records:
- *   - completed_at: the current timestamp
- *   - time_elapsed_seconds: actual seconds from created_at to now
- *   - updated_at: current timestamp
- *   - status: 'completed'
- *
- * @returns {Array} - List of order IDs that were just completed.
- */
+// Transition expired pending orders to completed and calculate actual elapsed time
 async function completeExpiredOrders() {
     try {
         const query = `
@@ -237,13 +202,7 @@ async function completeExpiredOrders() {
     }
 }
 
-/**
- * Log a significant event in the order_events audit table.
- *
- * @param {number} orderId - The order ID.
- * @param {string} eventType - Event type: 'created', 'completed', 'status_changed'.
- * @param {Object} details - { algorithm, estimatedSeconds, elapsedSeconds, status, metadata }
- */
+// Logs event history to order_events (non-critical, fails silently)
 async function logOrderEvent(orderId, eventType, details = {}) {
     try {
         const query = `
@@ -269,16 +228,11 @@ async function logOrderEvent(orderId, eventType, details = {}) {
         ];
         await pool.query(query, values);
     } catch (error) {
-        // Non-critical — log but don't throw to avoid breaking the main flow
         console.error('⚠️ Warning: Failed to log order event', error.stack);
     }
 }
 
-/**
- * Force-complete a specific order if it has expired but is still pending.
- * @param {number} orderId
- * @returns {Object|null} The updated order if it was completed, or null.
- */
+// Triggers manual transition of a specific order if elapsed
 async function completeOrderById(orderId) {
     try {
         const query = `

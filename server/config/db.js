@@ -11,18 +11,15 @@ const dbConfig = {
 
 let pool;
 
-/**
- * Ensures the target database exists in the PostgreSQL cluster,
- * then instantiates the connection pool with idle error listeners.
- */
+// Auto-bootstrapper: connects to postgres default db first, checks if target db exists,
+// creates it if missing, then initializes the primary connection pool.
 async function initializePool() {
   const sysClient = new Client({ ...dbConfig, database: 'postgres' });
   try {
     await sysClient.connect();
-    // Query pg_database safely using parameter binding
     const isDBExists = await sysClient.query('SELECT 1 FROM pg_database WHERE datname = $1', [dbNm]);
+    
     if (isDBExists.rowCount === 0) {
-      // Note: Database name cannot be parameterized in CREATE DATABASE, using clean quotes is standard
       await sysClient.query(`CREATE DATABASE "${dbNm}"`);
       console.log(`🌌 Space Command: Database "${dbNm}" successfully brought into orbit.`);
     } else {
@@ -41,15 +38,13 @@ async function initializePool() {
 
   pool = new Pool({ ...dbConfig, database: dbNm });
 
-  // Recommended by node-postgres to catch idle client connection drops
+  // Handle unexpected idle connection errors (highly recommended to prevent app crashes)
   pool.on('error', (err, client) => {
     console.error('⚠️ Unexpected database error on idle connection pool client:', err.stack);
   });
 }
 
-/**
- * Verifies database connectivity and initializes pool if not already done.
- */
+// Verifies connection is healthy on startup
 async function verifyConnection() {
   if (!pool) {
     await initializePool();
@@ -62,7 +57,8 @@ async function verifyConnection() {
   }
 }
 
-// Export a proxy to handle the lazy/async assignment of `pool`
+// ES6 Proxy handles circular dependency issues (models -> pool -> db loader -> models)
+// by lazy-loading the pool instance once initialized.
 const poolProxy = new Proxy({}, {
   get: (target, prop) => {
     if (prop === 'verifyConnection') {

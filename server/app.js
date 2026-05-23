@@ -11,20 +11,19 @@ const cron = require('node-cron');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Interval in ms for the order completion checker (default: 30 seconds)
 const COMPLETION_CHECK_INTERVAL = parseInt(process.env.COMPLETION_CHECK_INTERVAL) || 30000;
 
-// Security Hardening: Helmet protects secure HTTP headers
+// Basic headers protection (anti-clickjacking/sniffing)
 app.use(helmet());
 
-// Security Hardening: Configured CORS restrictions
+// Restrict CORS origins. Fall back to standard localhost setups.
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
   ? process.env.ALLOWED_ORIGINS.split(',').map(o => o.trim()) 
   : ['http://localhost:5173', 'http://localhost:3000'];
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps, curl, or postman) or if it's in the list
+    // Allow server-to-server or locally initiated requests with no origin
     if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
       callback(null, true);
     } else {
@@ -38,10 +37,10 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
-// Routes
 app.use('/api/menu', menuRoutes);
 app.use('/api/orders', orderRoutes);
 
+// Simple healthcheck query
 app.get('/api/planets', async (req, res, next) => {
     try {
         const result = await pool.query('SELECT NOW()');
@@ -55,7 +54,7 @@ app.get('/api/planets', async (req, res, next) => {
     }
 });
 
-// Global Centralized Error Handling Middleware
+// Centralized error handler to prevent process crashes on unhandled controller exceptions
 app.use((err, req, res, next) => {
     console.error('💥 Unhandled Server Exception:', err.stack);
     res.status(err.status || 500).json({
@@ -66,11 +65,11 @@ app.use((err, req, res, next) => {
 
 let completionJob = null;
 
+// Cron runs completion cycle every 30s to finalize ready/expired orders in DB
 function startCompletionChecker() {
     console.log(`⏱️  Order completion checker started via Cron Job (every 30s)`);
     completionJob = cron.schedule('*/30 * * * * *', async () => {
         try {
-            console.log('🔍 Running scheduled order completion cycle...');
             await runCompletionCycle();
         } catch (error) {
             console.error('❌ Completion checker error:', error.stack);
@@ -83,17 +82,17 @@ let server;
 async function startServer() {
     console.log('🌌 Moonwalk Space Station: Initiating launch sequence...');
     try {
-        // 1. Verify database connection
+        // 1. Verify DB is reachable
         await pool.verifyConnection();
         console.log('✅ Connection verification: Operational.');
 
-        // 2. Initialize schemas & tables
+        // 2. Initialize schemas
         const menuModel = require('./models/menuModel');
         const orderModel = require('./models/orderModel');
         await menuModel.initializeTable();
         await orderModel.initializeOrder();
 
-        // 3. Auto-seed menu table if empty
+        // 3. Auto-seed menu table on startup if empty (saves running seed script manually)
         const menuCount = await menuModel.countItems();
         if (menuCount === 0) {
             console.log('📥 Space Command: Menu table is empty. Starting auto-seed...');
@@ -107,10 +106,8 @@ async function startServer() {
             console.log(`🛰️ Space Command: Menu table online with ${menuCount} dishes. Skipping seed.`);
         }
 
-        // 4. Bind server to port
         server = app.listen(PORT, () => {
             console.log(`🚀 Moonwalk Space Server is orbiting at port ${PORT}`);
-            // Start the periodic order completion checker after server is up
             startCompletionChecker();
         });
 
@@ -122,6 +119,7 @@ async function startServer() {
 
 startServer();
 
+// Gracefully shutdown the connection pool, stop timers, and finish ongoing sweeps
 function gracefulShutdown(signal) {
     console.log(`\n🛑 ${signal} received. Starting graceful shutdown...`);
 
