@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Apollo Cosmic Burger",
+    "description": "Double grass-fed beef patty, melted cheddar, lunar sauce, and cosmic pickles on a toasted brioche bun.",
+    "price": 14.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Nebula Nachos",
+    "description": "Crisp tortilla chips piled high with black beans, melted galactic cheese, guacamole, and sour cream nebula swirls.",
+    "price": 11.50,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Lunar Latte",
+    "description": "Rich espresso with steamed milk, infused with vanilla bean and topped with a crescent moon cocoa dusting.",
+    "price": 4.99,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Supernova Shake",
+    "description": "A strawberry and blueberry milkshake blend, topped with whipped cream and sparkling space sprinkles.",
+    "price": 6.50,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Meteor Meatballs",
+    "description": "Slow-cooked beef and pork meatballs in a rich, spicy marinara sauce, topped with shaved parmesan.",
+    "price": 9.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1547592165-e1d17fed6005?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Stardust Salad",
+    "description": "Mixed baby greens, quinoa, roasted sweet potatoes, goat cheese, and pumpkin seeds with cosmic honey-lemon dressing.",
+    "price": 10.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Galaxy Gelato",
+    "description": "Three scoops of artisanal gelato - blackberry, dark chocolate, and salted caramel, marbled together like the Milky Way.",
+    "price": 7.25,
+    "category": "Desserts",
+    "image_url": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Asteroid Onion Rings",
+    "description": "Thick-cut, beer-battered onion rings served with a smoky chipotle star-sauce.",
+    "price": 6.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Eclipse Espresso",
+    "description": "A dark, intense shot of pure roasted coffee beans for a quick energy boost before your spaceflight.",
+    "price": 3.25,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Orbit Omelette",
+    "description": "Three-egg omelette stuffed with wild mushrooms, baby spinach, Swiss cheese, and fresh chives.",
+    "price": 12.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Black Hole Brownie",
+    "description": "Warm, decadent dark chocolate brownie served with a molten fudge core and vanilla ice cream.",
+    "price": 8.50,
+    "category": "Desserts",
+    "image_url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Saturn Ring Pizza",
+    "description": "A perfect circle of wood-fired pizza with mozzarella, fresh basil, and pepperoni rings orbiting the center.",
+    "price": 15.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Quasar Quesadilla",
+    "description": "Grilled flour tortilla loaded with spiced shredded chicken, peppers, onions, and melted Monterey Jack cheese.",
+    "price": 11.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Mars Red Ale",
+    "description": "A crisp, full-bodied amber ale with notes of caramel malt and a slightly dry, hoppy finish.",
+    "price": 7.00,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Venusian Veggie Pasta",
+    "description": "Penne pasta tossed in a creamy roasted red pepper sauce, zucchini, artichoke hearts, and cherry tomatoes.",
+    "price": 13.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Meteorite Mac & Cheese",
+    "description": "Gourmet elbow macaroni baked in a five-cheese blend, topped with crispy panko crumbs.",
+    "price": 12.50,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Comet Cheesecake",
+    "description": "Classic New York style cheesecake with a raspberry glaze swirl and a graham cracker crust tail.",
+    "price": 7.99,
+    "category": "Desserts",
+    "image_url": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Space Cadet Sliders",
+    "description": "Three mini beef sliders with caramelized onions, cheddar cheese, and special pilot sauce.",
+    "price": 13.00,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Solar Flare Spicy Tacos",
+    "description": "Three soft corn tortillas filled with spicy grilled shrimp, jalapeño slaw, and avocado lime crema.",
+    "price": 14.50,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Red Giant Ribeye",
+    "description": "12oz USDA Prime ribeye steak, grilled to perfection, served with garlic mashed potatoes and asparagus.",
+    "price": 28.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Pluto's Pecan Pie",
+    "description": "Southern-style pecan pie with a flaky crust, served warm with vanilla bean whipped cream.",
+    "price": 8.00,
+    "category": "Desserts",
+    "image_url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Galactic Garlic Bread",
+    "description": "Warm baguette toasted with garlic butter, fresh parsley, and melted parmesan dust.",
+    "price": 5.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Andromeda Apple Crisp",
+    "description": "Baked spiced apples under a crispy oatmeal brown sugar topping, served with vanilla ice cream.",
+    "price": 7.50,
+    "category": "Desserts",
+    "image_url": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Interstellar Iced Tea",
+    "description": "Our signature sweet iced tea infused with hints of peach and mint leaves.",
+    "price": 3.99,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Wormhole Waffles",
+    "description": "Crisp Belgian waffles topped with fresh strawberries, maple syrup, and powdered sugar.",
+    "price": 10.50,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Milky Way Milkshake",
+    "description": "Classic chocolate and vanilla bean milkshake swirled with caramel and chocolate fudge.",
+    "price": 6.25,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Cosmo Crab Cakes",
+    "description": "Two pan-seared jumbo lump crab cakes served with a spicy citrus remoulade.",
+    "price": 16.00,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1547592165-e1d17fed6005?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Zenith Zucchini Fries",
+    "description": "Crispy panko-crusted zucchini fries served with a garlic herb dipping sauce.",
+    "price": 7.99,
+    "category": "Starters",
+    "image_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Gravity Grapefruit Soda",
+    "description": "Freshly squeezed pink grapefruit juice, sparkling soda water, and a touch of rosemary syrup.",
+    "price": 4.50,
+    "category": "Beverages",
+    "image_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    "name": "Supercluster Salmon",
+    "description": "Pan-seared Atlantic salmon fillet glazed with teriyaki, served over jasmine rice and broccoli.",
+    "price": 22.99,
+    "category": "Mains",
+    "image_url": "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=60"
+  }
+]
